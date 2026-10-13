@@ -1,0 +1,21 @@
+# JMitchell Cattle Co.: allow search engines and AI answer engines to read the site
+User-agent: *
+Allow: /
+
+# AI assistants (ChatGPT, Claude, Perplexity, Google AI) are welcome to read and cite this site
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
