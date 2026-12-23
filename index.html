@@ -386,6 +386,70 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:360px){.premium-hero-content{width:calc(100% - 32px);padding-top:175px}.premium-hero h1{font-size:3.05rem}}
 @media(prefers-reduced-motion:reduce){.premium-hero-img,.premium-hero-content>*,.luxury-reveal{animation:none!important;transform:none!important;opacity:1!important}}
 
+
+/* Phone-focused editorial revision. Full-bleed photo and headline share a single composition. */
+.premium-hero{height:min(820px,100svh);min-height:650px;background:#292724}
+.premium-hero-photo:after{background:linear-gradient(90deg,rgba(20,20,18,.85) 0%,rgba(20,20,18,.72) 30%,rgba(20,20,18,.30) 65%,rgba(20,20,18,.06) 100%),linear-gradient(0deg,rgba(20,20,18,.22),transparent 40%)}
+.premium-hero-content{padding:45px 0 52px}
+.premium-hero-content:before{display:none}
+.premium-hero h1{font-size:clamp(4.1rem,6.2vw,6.75rem);line-height:.95;max-width:940px;letter-spacing:-.045em}
+.premium-hero h1 em{white-space:nowrap}
+.hero-copy{max-width:510px}
+.premium-story-picture{height:auto;aspect-ratio:1.35}
+.luxury-gallery{padding:66px 0;background:#e2ddd4}
+.luxury-gallery-head{max-width:850px;margin-bottom:27px}
+.luxury-gallery-head h2{font-size:clamp(2.6rem,4vw,4.5rem)}
+.luxury-gallery-grid{grid-template-columns:1fr 1fr;gap:20px}
+.luxury-gallery figure:nth-child(2){margin:0}
+.luxury-gallery-image,.luxury-gallery figure:nth-child(2) .luxury-gallery-image{aspect-ratio:1.7}
+.luxury-gallery figcaption{font-size:.84rem}
+.premium-faq-image{min-height:420px}
+@media(max-width:760px){
+ .container{width:calc(100% - 40px)}
+ .premium-nav .nav{width:calc(100% - 28px)}
+ .premium-hero{height:auto;min-height:clamp(570px,100svh,740px);padding:64px 0 0;justify-content:flex-end;align-items:center}
+ .premium-hero-photo{inset:64px 0 0;height:auto;background:#292724}
+ .premium-hero-img{height:100%;object-fit:cover;animation:none;transform:none}
+ .premium-hero-photo:after{background:linear-gradient(0deg,rgba(25,25,23,.96) 0%,rgba(25,25,23,.87) 23%,rgba(25,25,23,.58) 49%,rgba(25,25,23,.12) 80%,rgba(25,25,23,.08) 100%)}
+ .premium-hero-content{width:calc(100% - 40px);padding:clamp(135px,23svh,180px) 0 28px;margin:0 auto;align-self:center}
+ .premium-hero .premium-kicker{font-size:.61rem;letter-spacing:.10em;line-height:1.55;margin-bottom:12px;color:#e0cdb0}
+ .premium-hero h1{font-size:clamp(2.75rem,10.8vw,3.95rem);line-height:.98;margin:0 0 15px;letter-spacing:-.055em;max-width:100%;text-shadow:0 2px 12px #1514124d}
+ .hero-copy{font-size:.94rem;line-height:1.55;color:#f1ebe1;text-shadow:0 1px 6px #171613}
+ .premium-hero-actions{display:flex;flex-direction:column;gap:7px;margin-top:18px;align-items:center}
+ .premium-hero .btn.premium-primary{width:100%;min-height:49px;padding:13px 16px}
+ .premium-hero .btn.premium-ghost{width:100%;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;min-height:41px;padding:9px;color:#fff7eb}
+ .premium-trust .trust-grid>div{padding:14px 6px!important}
+ .premium-offerings,.premium-faq,.premium-process,.premium-contact,.premium-inventory{padding:40px 0}
+ .premium-section-head h2,.premium-story h2,.premium-contact h2,.premium-process h2,.luxury-gallery-head h2{font-size:clamp(2.35rem,8vw,3.25rem);line-height:1.02;letter-spacing:-.042em}
+ .premium-story{padding:10px 0 38px}
+ .premium-story-grid{gap:25px}
+ .premium-story-copy{grid-row:1}
+ .premium-story-picture{grid-row:2;aspect-ratio:1.65;height:auto}
+ .premium-story-copy .premium-kicker{margin-bottom:12px}
+ .premium-story-copy>p:not(.premium-kicker){font-size:.96rem;line-height:1.6}
+ .premium-checklist li{font-size:.88rem;line-height:1.45;padding:11px 0}
+ .luxury-gallery{padding:35px 0 38px}
+ .luxury-gallery-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .luxury-gallery-head{margin-bottom:21px}
+ .luxury-gallery-head p:last-child{font-size:.88rem}
+ .luxury-gallery-image,.luxury-gallery figure:nth-child(2) .luxury-gallery-image{aspect-ratio:1.12}
+ .luxury-gallery figcaption{font-size:.77rem;padding:10px 0;letter-spacing:0}
+ .premium-faq-image{min-height:240px}
+ .premium-faq-image h2{font-size:2.45rem}
+ .premium-process-grid article{padding:18px 20px}
+ .premium-contact-links{gap:8px}
+ .mobile-actions{padding:7px 10px calc(7px + env(safe-area-inset-bottom));transition:transform .24s ease,opacity .24s ease,visibility .24s}
+ #publicView.hero-in-view .mobile-actions{transform:translateY(105%);opacity:0;visibility:hidden;pointer-events:none}
+}
+@media(max-width:360px){
+ .premium-hero-content{width:calc(100% - 32px);padding-top:131px}
+ .premium-hero h1{font-size:2.65rem}
+ .premium-hero .premium-kicker span{width:15px;margin:0 4px}
+ .premium-hero .premium-kicker{font-size:.56rem}
+ .luxury-gallery-grid{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.mobile-actions{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -405,11 +469,11 @@ window.MCC_CONFIG={
 <header class="nav-wrap premium-nav"><div class="container nav"><a class="brand" href="#home" aria-label="JMitchell Cattle Co. home"><span class="brand-mark">JM</span><span>JMITCHELL <small>CATTLE CO.</small></span></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#cattle" data-nav="cattle">Available Cattle</a><a href="#about" data-nav="about">Our Program</a><a href="#process" data-nav="process">Buying &amp; Delivery</a><a href="#contact" data-nav="contact">Contact</a></nav><div class="nav-actions"><a class="nav-call" data-site-call href="tel:+14178183223" aria-label="Call JMitchell Cattle Co."><span>Call us</span> 417.818.3223</a><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button></div></div></header>
 <main id="home">
 <section class="premium-hero" aria-label="Replacement cattle from Southwest Missouri">
-  <div class="premium-hero-photo"><img class="premium-hero-img" id="websiteHeroPhoto" data-fallback="ranch-hero-herd.jpeg" src="ranch-hero-herd.jpeg" alt="A group of black and white-faced cattle at our Missouri farm" fetchpriority="high" decoding="async"></div>
+  <div class="premium-hero-photo"><img class="premium-hero-img" id="websiteHeroPhoto" data-fallback="hero-cattle.jpg" src="hero-cattle.jpg" alt="A herd of black cattle in a green pasture" fetchpriority="high" decoding="async"></div>
   <div class="container premium-hero-content">
     <p class="premium-kicker">BOIS D'ARC, MISSOURI <span></span> NATIONWIDE DELIVERY</p>
-    <h1>Great cattle.<br>Built for the<br><em>long haul.</em></h1>
-    <p class="hero-copy">Quality bred cows, heifers, cow-calf pairs and feeder cattle. Prepared with care, represented honestly, and backed by real cattlemen.</p>
+    <h1>Great cattle.<br>Built for the <em>long haul.</em></h1>
+    <p class="hero-copy">Bred cows, heifers, cow-calf pairs and feeder cattle. Prepared with care and represented honestly.</p>
     <div class="premium-hero-actions"><a class="btn premium-primary" href="#cattle">Explore available cattle</a><a class="btn premium-ghost" href="#contact">Join our buyer list</a></div>
   </div>
 </section>
@@ -425,20 +489,20 @@ window.MCC_CONFIG={
   <div class="premium-buyers-strip"><div><h3>Looking for something specific?</h3><p>Tell us what you need and we'll keep your requirements on file.</p></div><button type="button" class="btn premium-dark buyer-list-trigger">Join the buyer list</button></div>
 </div></section>
 <section class="premium-story" id="about"><div class="container premium-story-grid">
-  <div class="premium-story-picture"><img id="websiteStoryPhoto" data-fallback="ranch-profile.jpeg" src="ranch-profile.jpeg" alt="Side profile of a black replacement female in the pen" loading="lazy" decoding="async"></div>
+  <div class="premium-story-picture"><img id="websiteStoryPhoto" data-fallback="story-cattle.jpg" src="story-cattle.jpg" alt="Black cow and calf standing in a pasture" loading="lazy" decoding="async"></div>
   <div class="premium-story-copy"><p class="premium-kicker dark">THE JMITCHELL STANDARD</p><h2>Cattle you can<br>buy with <em>confidence.</em></h2><p>We focus on replacement females, cow-calf pairs and select feeders that make sense for working cattlemen. Every listing represents the actual cattle being offered.</p><ul class="premium-checklist"><li>Real photos and videos of the exact group.</li><li>Useful age, pregnancy and health information.</li><li>Nutrition and condition managed with the future in mind.</li></ul><a class="text-link" href="#process">Learn how we sell <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="luxury-gallery" aria-labelledby="ranchGalleryTitle"><div class="container">
-  <div class="luxury-gallery-head"><p class="premium-kicker dark">FROM THE FARM</p><h2 id="ranchGalleryTitle">A closer look at<br><em>our cattle.</em></h2><p>Scenes from our daily operation in Bois D'Arc, Missouri. See current offerings for photos of cattle available to purchase.</p></div>
+  <div class="luxury-gallery-head"><p class="premium-kicker dark">FROM THE FARM</p><h2 id="ranchGalleryTitle">A closer look at <em>our cattle.</em></h2><p>Photos from our operation in Bois D'Arc, Missouri. Browse current listings for cattle available to purchase.</p></div>
   <div class="luxury-gallery-grid">
-    <figure><div class="luxury-gallery-image"><img id="websiteGalleryFeed" src="ranch-feedline.webp" data-fallback="ranch-feedline.webp" alt="Cattle lined up at the feed bunk" loading="lazy" decoding="async"></div><figcaption>At the feed bunk</figcaption></figure>
-    <figure><div class="luxury-gallery-image"><img id="websiteGalleryGroup" src="ranch-group.jpeg" data-fallback="ranch-group.jpeg" alt="Group of black cattle in a farm pen" loading="lazy" decoding="async"></div><figcaption>At the pens</figcaption></figure>
+    <figure><div class="luxury-gallery-image"><img id="websiteGalleryFeed" src="ranch-feeding.jpeg" data-fallback="ranch-feeding.jpeg" alt="Cattle lined up at the feed bunk" loading="lazy" decoding="async"></div><figcaption>At the feed bunk</figcaption></figure>
+    <figure><div class="luxury-gallery-image"><img id="websiteGalleryGroup" src="ranch-hero-herd.jpeg" data-fallback="ranch-hero-herd.jpeg" alt="Group of black and white-faced cattle in a farm pen" loading="lazy" decoding="async"></div><figcaption>Replacement cattle</figcaption></figure>
   </div>
 </div></section>
 <section class="premium-process" id="process"><div class="container"><div class="premium-section-head"><div><p class="premium-kicker">FROM OUR FARM TO YOURS</p><h2>Good cattle.<br><em>Simple process.</em></h2></div><p>We make buying cattle straightforward, whether you're five miles away or five states away.</p></div><div class="premium-process-grid">
   <article><span>01</span><h3>Find your cattle.</h3><p>Browse actual cattle, compare age and stage, and ask for any additional information you need.</p></article><article><span>02</span><h3>Buy with clarity.</h3><p>We'll discuss the group, available documentation, terms and your desired pickup or delivery.</p></article><article><span>03</span><h3>Get them home.</h3><p>Pick up at our farm in Bois D'Arc or coordinate delivery to your operation.</p></article>
 </div></div></section>
-<section class="premium-faq" id="faq"><div class="container premium-faq-grid"><div class="premium-faq-image"><img id="websiteFaqPhoto" data-fallback="ranch-feeding.jpeg" src="ranch-feeding.jpeg" alt="Cattle eating at the feed bunk" loading="lazy" decoding="async"><div><p class="premium-kicker">QUESTIONS?</p><h2>Before you<br>make the drive.</h2></div></div><div class="premium-faq-list"><h2>Frequently asked.</h2><div class="faq-list"><details><summary>What breeds do you sell?</summary><div class="faq-answer">We sell all types of cattle, not just one breed. Each listing shows the breed, age, pregnancy stage, and head count so you know exactly what you are looking at before you call.</div></details><details><summary>What cattle do you typically offer?</summary><div class="faq-answer">We focus primarily on bred cows, bred heifers, and cow-calf pairs across a range of breeds, with select feeder cattle added as inventory allows.</div></details><details><summary>Are bred females pregnancy checked?</summary><div class="faq-answer">Yes. Bred females are pregnancy checked before they are offered, and buyers receive the available pregnancy information for the cattle they purchase.</div></details><details><summary>How are the cattle prepared?</summary><div class="faq-answer">Cattle are fully vaccinated and fed VitaFerm products as part of our nutrition program, with an emphasis on health, condition, and accurate representation.</div></details><details><summary>Can I inspect cattle before buying?</summary><div class="faq-answer">Yes. Buyers can view cattle in person and request additional photos, videos, or clarification before making the trip.</div></details><details><summary>What area do you serve?</summary><div class="faq-answer">We are based in Southwest Missouri near Springfield and sell to buyers nationwide. We deliver anywhere in the United States, and buyers are always welcome to pick up at the farm.</div></details><details><summary>Do you deliver cattle?</summary><div class="faq-answer">Yes. We offer nationwide delivery anywhere in the United States. Call 417-818-3223 to set up delivery to your location, or pick up at the farm and we will help load your trailer.</div></details><details><summary>Where are you located?</summary><div class="faq-answer">JMitchell Cattle Co. is based in Bois D&#x27;Arc, Missouri, in Greene County just west of Springfield. Call 417-818-3223 to set up a time to see cattle.</div></details><details><summary>How much do bred cows and pairs cost?</summary><div class="faq-answer">Prices depend on age, breed, pregnancy stage, and condition, and follow the current cattle market. Each listing on our Available Cattle page shows its price or says call for price. Call 417-818-3223 for current pricing.</div></details><details><summary>How do I find out when new cattle are available?</summary><div class="faq-answer">Join our buyer list. Tell us what you are looking for, such as bred cows, pairs, age range, or head count, and we will follow up when cattle fit your request.</div></details></div></div></div></section>
+<section class="premium-faq" id="faq"><div class="container premium-faq-grid"><div class="premium-faq-image"><img id="websiteFaqPhoto" data-fallback="faq-cattle.jpg" src="faq-cattle.jpg" alt="Cattle eating at a feed bunk" loading="lazy" decoding="async"><div><p class="premium-kicker">QUESTIONS?</p><h2>Before you<br>make the drive.</h2></div></div><div class="premium-faq-list"><h2>Frequently asked.</h2><div class="faq-list"><details><summary>What breeds do you sell?</summary><div class="faq-answer">We sell all types of cattle, not just one breed. Each listing shows the breed, age, pregnancy stage, and head count so you know exactly what you are looking at before you call.</div></details><details><summary>What cattle do you typically offer?</summary><div class="faq-answer">We focus primarily on bred cows, bred heifers, and cow-calf pairs across a range of breeds, with select feeder cattle added as inventory allows.</div></details><details><summary>Are bred females pregnancy checked?</summary><div class="faq-answer">Yes. Bred females are pregnancy checked before they are offered, and buyers receive the available pregnancy information for the cattle they purchase.</div></details><details><summary>How are the cattle prepared?</summary><div class="faq-answer">Cattle are fully vaccinated and fed VitaFerm products as part of our nutrition program, with an emphasis on health, condition, and accurate representation.</div></details><details><summary>Can I inspect cattle before buying?</summary><div class="faq-answer">Yes. Buyers can view cattle in person and request additional photos, videos, or clarification before making the trip.</div></details><details><summary>What area do you serve?</summary><div class="faq-answer">We are based in Southwest Missouri near Springfield and sell to buyers nationwide. We deliver anywhere in the United States, and buyers are always welcome to pick up at the farm.</div></details><details><summary>Do you deliver cattle?</summary><div class="faq-answer">Yes. We offer nationwide delivery anywhere in the United States. Call 417-818-3223 to set up delivery to your location, or pick up at the farm and we will help load your trailer.</div></details><details><summary>Where are you located?</summary><div class="faq-answer">JMitchell Cattle Co. is based in Bois D&#x27;Arc, Missouri, in Greene County just west of Springfield. Call 417-818-3223 to set up a time to see cattle.</div></details><details><summary>How much do bred cows and pairs cost?</summary><div class="faq-answer">Prices depend on age, breed, pregnancy stage, and condition, and follow the current cattle market. Each listing on our Available Cattle page shows its price or says call for price. Call 417-818-3223 for current pricing.</div></details><details><summary>How do I find out when new cattle are available?</summary><div class="faq-answer">Join our buyer list. Tell us what you are looking for, such as bred cows, pairs, age range, or head count, and we will follow up when cattle fit your request.</div></details></div></div></div></section>
 <section class="premium-contact" id="contact"><div class="container premium-contact-grid"><div><p class="premium-kicker">LET'S FIND YOUR NEXT GROUP</p><h2>First look at<br><em>what's coming.</em></h2><p>Tell us what fits your operation. We'll keep your information on the buyer list and can reach out when we have a matching group.</p><div class="premium-contact-links"><a data-site-call href="tel:+14178183223">Call 417.818.3223</a><a data-site-text href="sms:+14178183223">Send a text</a></div><div class="contact-social hidden" id="contactSocial"></div></div><form class="inquiry" id="inquiryForm"><div class="form-grid"><div class="field"><label for="name">Name</label><input id="name" required autocomplete="name"></div><div class="field"><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div><div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label for="interest">Interested in</label><select id="interest"><option>Bred cows / heifers</option><option>Cow-calf pairs</option><option>Feeder cattle</option><option>Anything that fits</option></select></div><div class="field"><label for="head">Approx. head count</label><input id="head" placeholder="Example: 5-10 head"></div><div class="field full"><label for="message">What are you looking for?</label><textarea id="message" placeholder="Age range, calving window, breed, budget, or anything else that matters."></textarea></div></div><button class="btn btn-dark" type="submit" style="margin-top:16px;width:100%">Join Buyer List</button><p class="form-note">We will use your information to respond to your cattle request and contact you about matching offerings.</p><div class="form-status" id="formStatus" role="status" aria-live="polite"></div></form></div></section>
 </main><footer><div class="container"><div class="footer-grid has-contact"><div><div class="brand"><span class="brand-mark">JM</span><span>JMITCHELL CATTLE CO.</span></div><p>Replacement cattle represented clearly in Southwest Missouri.</p></div><div><strong>Navigate</strong><br><a href="#cattle">Available Cattle</a><br><a href="#about">About</a><br><a href="#process">How We Sell</a><br><a href="#contact">Contact</a><br><button class="text-btn buyer-list-trigger" type="button" style="color:rgba(255,255,255,.64);font-size:.9rem;font-weight:400">Buyer List</button></div><div><strong>Service area</strong><p>Based in Southwest Missouri</p><p>Nationwide delivery available.</p></div><div class="footer-contact"><strong>Contact</strong><p>Phone: <a href="tel:+14178183223">417.818.3223</a></p><p><a href="https://maps.google.com/?q=Bois+D&#x27;Arc,+MO" target="_blank" rel="noopener">Bois D&#x27;Arc, MO</a></p></div></div><div class="footer-bottom"><span>© <span id="year"></span> JMitchell Cattle Co. All rights reserved.</span><span>Clear cattle. Straightforward buying.</span></div></div></footer><div class="mobile-actions"><a data-site-call href="tel:+14178183223">Call</a><a data-site-text href="sms:+14178183223">Text</a><a class="mobile-primary" href="#cattle">View cattle</a></div>
 </div>
@@ -925,11 +989,11 @@ $('companyForm').addEventListener('submit',async e=>{e.preventDefault();const st
 
 // Premium public website + authenticated homepage photo editor. Uses existing site_settings JSON and listing-media storage.
 function websitePhotoSlots(){return [
- {key:'hero',id:'websiteHeroPhoto',label:'Homepage hero',help:'Choose a wide, high-quality photo of your best cattle.',fallback:'ranch-hero-herd.jpeg',position:'center 53%'},
- {key:'story',id:'websiteStoryPhoto',label:'Our cattle program',help:'A real cattle, ranch or working-program photo.',fallback:'ranch-profile.jpeg',position:'center'},
- {key:'faq',id:'websiteFaqPhoto',label:'Frequently asked section',help:'A cattle or farm photo to support the buying information.',fallback:'ranch-feeding.jpeg',position:'center'},
- {key:'gallery_feed',id:'websiteGalleryFeed',label:'Farm gallery — feed bunk',help:'Show your cattle feeding or another ranch scene.',fallback:'ranch-feedline.webp',position:'center'},
- {key:'gallery_group',id:'websiteGalleryGroup',label:'Farm gallery — cattle group',help:'Show a group at your farm, separate from current offerings.',fallback:'ranch-group.jpeg',position:'center'}
+ {key:'hero',id:'websiteHeroPhoto',label:'Homepage hero',help:'Choose a wide, high-quality photo of your best cattle.',fallback:'hero-cattle.jpg',position:'center 53%'},
+ {key:'story',id:'websiteStoryPhoto',label:'Our cattle program',help:'A real cattle, ranch or working-program photo.',fallback:'story-cattle.jpg',position:'center'},
+ {key:'faq',id:'websiteFaqPhoto',label:'Frequently asked section',help:'A cattle or farm photo to support the buying information.',fallback:'faq-cattle.jpg',position:'center'},
+ {key:'gallery_feed',id:'websiteGalleryFeed',label:'Farm gallery — feed bunk',help:'Show your cattle feeding or another ranch scene.',fallback:'ranch-feeding.jpeg',position:'center'},
+ {key:'gallery_group',id:'websiteGalleryGroup',label:'Farm gallery — cattle group',help:'Show a group at your farm, separate from current offerings.',fallback:'ranch-hero-herd.jpeg',position:'center'}
 ]}
 function websitePhotoValue(d,key){return d?.website_photos?.[key]||{}}
 function validImageUrl(url){try{const u=new URL(url,location.href);return u.protocol==='https:'&&u.host===new URL(cfg.supabaseUrl).host&&u.pathname.includes('/storage/v1/object/public/listing-media/')}catch{return false}}
@@ -937,6 +1001,16 @@ function applyWebsitePhotos(d){websitePhotoSlots().forEach(slot=>{const el=$(slo
 function applyPremiumContact(d){const raw=d.phone1||d.phone2||'4178183223';const digits=String(raw).replace(/\D/g,'');const normalized=digits.length===10?'+1'+digits:(digits.length===11&&digits.startsWith('1')?'+'+digits:digits);document.querySelectorAll('[data-site-call]').forEach(a=>{a.href='tel:'+normalized;if(a.classList.contains('nav-call'))a.innerHTML='<span>CALL US</span> '+escapeHtml(fmtPhone(raw));else if(a.closest('.premium-contact-links'))a.textContent='Call '+fmtPhone(raw)});document.querySelectorAll('[data-site-text]').forEach(a=>a.href='sms:'+normalized)}
 function featuredCard(c){const photo=cover(c),slug=c.slug||c.id,ref='#cattle/'+encodeURIComponent(slug);const facts=[c.head_count?c.head_count+' head':'',c.age_text,c.pregnancy_stage,c.breed].filter(Boolean);return `<article class="premium-listing"><a href="${ref}" aria-label="${escapeHtml(c.title)}">${photo?`<img class="premium-listing-photo" src="${escapeHtml(thumbUrl(photo))}" data-full="${escapeHtml(photo)}" onerror="thumbFallback(this)" alt="${escapeHtml(c.title)}" loading="lazy" decoding="async">`:'<div class="premium-listing-empty">Photo coming soon</div>'}</a><div class="premium-listing-copy"><span class="premium-listing-label">${escapeHtml(primaryLabel(c)||'Current offering')}</span><h3><a href="${ref}">${escapeHtml(c.title)}</a></h3><div class="premium-listing-facts">${facts.map(x=>`<span>${escapeHtml(x)}</span>`).join('')}</div><div class="premium-listing-bottom"><strong>${escapeHtml(c.price_text||'Call for price')}</strong><a href="${ref}">View cattle</a></div></div></article>`;}
 async function loadFeaturedCattle(){const box=$('featuredCattle');if(!box)return;const empty=(error=false)=>{box.innerHTML=`<div class="premium-empty"><div><h3>${error?'See what is available now.':'New cattle are coming soon.'}</h3><p>${error?'Call or text us for current availability.':'Join our buyer list for first look at our upcoming groups.'}</p></div><a class="btn premium-dark" href="${error?'#cattle':'#contact'}">${error?'Browse cattle':'Join buyer list'}</a></div>`};try{if(!sb)return empty(true);const {data,error}=await sb.from('cattle_listings').select('id,slug,title,category,tags,category_label,head_count,age_text,pregnancy_stage,breed,price_text,listing_media(public_url,media_type,is_cover,sort_order)').eq('status','available').order('sort_order',{ascending:true}).order('published_at',{ascending:false}).limit(3);if(error)return empty(true);box.innerHTML=data?.length?data.map(featuredCard).join(''):'';if(!data?.length)empty()}catch{empty(true)}}
+
+function initMobileActionBar(){
+ const publicPage=$('publicView'),hero=publicPage?.querySelector('.premium-hero');
+ if(!hero)return;
+ let scheduled=false;
+ const update=()=>{scheduled=false;const onHero=publicPage.classList.contains('active')&&hero.getBoundingClientRect().bottom>Math.min(window.innerHeight*.64,460);publicPage.classList.toggle('hero-in-view',onHero)};
+ const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}};
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('hashchange',schedule);update();
+}
+
 function initLuxuryMotion(){
  if(!window.IntersectionObserver||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('luxury-reveal');observer.unobserve(e.target)}})},{threshold:.14});
@@ -1030,6 +1104,6 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 // sticky nav state
 (function(){const navs=[...document.querySelectorAll('.nav-wrap')];let ticking=false;const update=()=>{const on=window.scrollY>30;navs.forEach(n=>n.classList.toggle('scrolled',on));ticking=false};window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});window.addEventListener('hashchange',()=>setTimeout(update,50));update();})();
 route();
-loadFeaturedCattle();initPremiumInteractions();initLuxuryMotion();
+loadFeaturedCattle();initPremiumInteractions();initLuxuryMotion();initMobileActionBar();
 </script>
 </body></html>
