@@ -407,10 +407,10 @@ body{background:var(--paper);color:var(--ink)}
 @media(max-width:760px){
  .container{width:calc(100% - 40px)}
  .premium-nav .nav{width:calc(100% - 28px)}
- .premium-hero{height:auto;min-height:clamp(570px,100svh,740px);padding:64px 0 0;justify-content:flex-end;align-items:center}
+ .premium-hero{height:auto;min-height:clamp(570px,100svh,690px);padding:64px 0 0;justify-content:flex-end;align-items:center}
  .premium-hero-photo{inset:64px 0 0;height:auto;background:#292724}
- .premium-hero-img{height:100%;object-fit:cover;animation:none;transform:none}
- .premium-hero-photo:after{background:linear-gradient(0deg,rgba(25,25,23,.96) 0%,rgba(25,25,23,.87) 23%,rgba(25,25,23,.58) 49%,rgba(25,25,23,.12) 80%,rgba(25,25,23,.08) 100%)}
+ .premium-hero-img{height:77%;object-fit:cover;animation:none;transform:none}
+ .premium-hero-photo:after{background:linear-gradient(0deg,#292724 0%,#292724 23%,rgba(41,39,36,.94) 28%,rgba(41,39,36,.74) 41%,rgba(41,39,36,.26) 63%,rgba(41,39,36,.035) 100%)}
  .premium-hero-content{width:calc(100% - 40px);padding:clamp(135px,23svh,180px) 0 28px;margin:0 auto;align-self:center}
  .premium-hero .premium-kicker{font-size:.61rem;letter-spacing:.10em;line-height:1.55;margin-bottom:12px;color:#e0cdb0}
  .premium-hero h1{font-size:clamp(2.75rem,10.8vw,3.95rem);line-height:.98;margin:0 0 15px;letter-spacing:-.055em;max-width:100%;text-shadow:0 2px 12px #1514124d}
@@ -438,6 +438,8 @@ body{background:var(--paper);color:var(--ink)}
  .premium-faq-image h2{font-size:2.45rem}
  .premium-process-grid article{padding:18px 20px}
  .premium-contact-links{gap:8px}
+ .premium-contact-grid,.premium-story-grid,.premium-faq-grid,.premium-process-grid,.premium-contact .form-grid{grid-template-columns:minmax(0,1fr)}
+ .premium-contact-grid>*,.premium-contact .inquiry,.premium-contact .field,.premium-contact .field input,.premium-contact .field select,.premium-contact .field textarea{min-width:0;max-width:100%;width:100%}
  .mobile-actions{padding:7px 10px calc(7px + env(safe-area-inset-bottom));transition:transform .24s ease,opacity .24s ease,visibility .24s}
  #publicView.hero-in-view .mobile-actions{transform:translateY(105%);opacity:0;visibility:hidden;pointer-events:none}
 }
