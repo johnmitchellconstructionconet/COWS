@@ -13,8 +13,8 @@ const MAX_PHOTO_BYTES = 12 * 1024 * 1024;
 const TITLE_LIMIT = 150;
 const clean = (s, max=300) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0,max);
 const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const sharePath = id => '/cattle-share/' + id;
-const imagePath = id => '/cattle-share-image/' + id + '.jpg';
+const sharePath = id => '/cattle/' + id;
+const imagePath = (id, hash) => '/cattle-preview/' + id + '-' + hash + '.jpg';
 const openPath = id => '/#cattle/' + encodeURIComponent(id);
 
 export function eligiblePhotos(listing) {
@@ -32,7 +32,7 @@ export function eligiblePhotos(listing) {
 
 async function findListing(id, fetcher=fetch) {
   const u = new URL(DB + '/rest/v1/cattle_listings');
-  u.searchParams.set('select','id,title,status,head_count,breed,age_text,pregnancy_stage,location,price_text,listing_media(id,media_type,public_url,is_cover,sort_order)');
+  u.searchParams.set('select','id,title,status,head_count,breed,age_text,pregnancy_stage,location,price_text,description,category_label,listing_media(id,media_type,public_url,is_cover,sort_order)');
   u.searchParams.set('id','eq.' + id);
   u.searchParams.set('status','in.(available,sold)');
   u.searchParams.set('limit','1');
@@ -49,7 +49,7 @@ export function previewData(l) {
   const name=clean(l.title,TITLE_LIMIT)||'Cattle listing';
   const title=(l.status==='sold'?'SOLD · ':'')+name+' | '+SITE;
   const facts=[l.status==='sold'?'Sold':Number.isInteger(l.head_count)?l.head_count+' head available':'Available cattle', clean(l.breed,70),clean(l.age_text,70),clean(l.pregnancy_stage,70),clean(l.location,70)].filter(Boolean);
-  return {title,description:clean(facts.join(' • ')+'. View photos and details.',260),url:ORIGIN+sharePath(l.id),image:photos.length?ORIGIN+imagePath(l.id)+'?v='+hash:DEFAULT_IMAGE,collage:photos.length>0,photos,open:openPath(l.id)};
+  return {title,name,description:clean(facts.join(' • ')+'. View photos and details.',260),url:ORIGIN+sharePath(l.id),image:photos.length?ORIGIN+imagePath(l.id,hash):DEFAULT_IMAGE,collage:photos.length>0,photos,hash,open:openPath(l.id),listing:l};
 }
 
 export function layout(n) {
@@ -78,12 +78,19 @@ export async function renderCollage(photos,fetcher=fetch) {
   return sharp({create:{width:WIDTH,height:HEIGHT,channels:3,background:BACKGROUND}}).composite(composite).jpeg({quality:87,mozjpeg:true}).toBuffer();
 }
 
-export function page(data,previewOrigin=ORIGIN) {
+export function page(data) {
+  // Render a genuine, useful listing for every visitor, including crawlers.
+  // No redirects, JavaScript, login or dependence on the client app for metadata.
   const open=escape(data.open), img=escape(data.image), title=escape(data.title), desc=escape(data.description), canonical=escape(data.url);
-  const imageDimensions=data.collage?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">':'';
-  // Do not issue an HTTP redirect: Facebook needs this actual HTML to read the OG tags.
-  // A normal browser immediately opens the existing public listing. A non-JS client has a usable link.
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:site_name" content="'+SITE+'"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+img+'"><meta property="og:image:secure_url" content="'+img+'">'+imageDimensions+'<meta property="og:image:alt" content="'+title+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+title+'"><meta name="twitter:description" content="'+desc+'"><meta name="twitter:image" content="'+img+'"><style>html{background:#45413c;color:#f5f0e7;font:16px system-ui}main{max-width:620px;margin:8vh auto;padding:24px;text-align:center}img{width:100%;height:auto;max-height:40vh;object-fit:contain}a{display:inline-block;background:#f5f0e7;color:#45413c;padding:13px 20px;border-radius:4px;font-weight:700;text-decoration:none}h1{font-family:Georgia,serif}</style></head><body><main><h1>'+title+'</h1><p>'+desc+'</p><a href="'+open+'">View cattle listing</a></main><script>location.replace('+JSON.stringify(data.open)+')</script></body></html>';
+  const l=data.listing;
+  const name=escape(data.name || data.title);
+  const imageDimensions=data.collage?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">':'<meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:type" content="image/png">';
+  const facts=l?[['Availability',l.status==='sold'?'Sold':(Number.isInteger(l.head_count)?l.head_count+' head available':'Contact us')],['Breed',l.breed],['Age',l.age_text],['Pregnancy',l.pregnancy_stage],['Location',l.location]]:[];
+  const price=l&&l.status!=='sold'?clean(l.price_text,100):'';
+  const details=facts.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd></div>').join('');
+  const summary=l&&l.description?'<section class="description"><h2>About this group</h2><p>'+escape(String(l.description).slice(0,6000))+'</p></section>':'';
+  const photo = data.collage?'<a class="photo" href="'+open+'" aria-label="View all photos"><img src="'+img+'" alt="'+name+' cattle photos" width="1200" height="630"></a>':'';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#45413c"><title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:site_name" content="'+SITE+'"><meta property="og:locale" content="en_US"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+img+'"><meta property="og:image:secure_url" content="'+img+'">'+imageDimensions+'<meta property="og:image:alt" content="'+name+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+title+'"><meta name="twitter:description" content="'+desc+'"><meta name="twitter:image" content="'+img+'"><style>*{box-sizing:border-box}html{background:#f1eee6;color:#34312d;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}body{margin:0}header{background:#45413c;padding:14px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header img{width:130px;height:54px;object-fit:contain}header a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:650;white-space:nowrap}main{max-width:1120px;margin:auto;padding:28px 22px 50px}a{color:inherit}.back{font-weight:650;font-size:.85rem;text-decoration:none}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:32px;margin-top:20px}.photo{display:block;overflow:hidden;background:#ded9cd;border-radius:8px}.photo img{width:100%;height:auto;display:block}.copy{padding:3px 0}.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;color:#7b6d56;font-weight:750}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.35em 0}.price{font-size:1.35rem;font-weight:700;margin:0 0 14px}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d8d0c3;margin:18px 0}dl div{padding:10px 0;border-bottom:1px solid #d8d0c3}dt{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:#7b6d56;font-weight:700}dd{margin:2px 0;font-weight:600}.buttons{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;background:#45413c;color:white;border:1px solid #45413c;padding:12px 19px;text-decoration:none;border-radius:4px;font-weight:700;min-height:48px}.btn.secondary{background:transparent;color:#45413c}.description{max-width:760px;border-top:1px solid #d8d0c3;margin-top:32px;padding-top:20px}.description p{white-space:pre-wrap;overflow-wrap:anywhere}.description h2{font-size:1.7rem}@media(max-width:720px){main{padding:20px 16px 32px}.hero{display:flex;flex-direction:column;gap:18px}.hero>*{width:100%}.copy{padding-top:0}.buttons .btn:first-child{flex:1}.description{margin-top:24px}header img{width:105px;height:44px}}</style></head><body><header><a href="/" aria-label="JMitchell Cattle Co. home"><img src="/jm-brand-wordmark.webp" alt="JMitchell Cattle Co."></a><a href="/#cattle">Available cattle</a></header><main><a class="back" href="/#cattle">← All cattle</a><div class="hero">'+photo+'<div class="copy"><div class="kicker">'+escape(l?.category_label||SITE)+'</div><h1>'+name+'</h1>'+(price?'<p class="price">'+escape(price)+'</p>':'')+(details?'<dl>'+details+'</dl>':'<p>'+desc+'</p>')+'<div class="buttons"><a class="btn" href="'+open+'">'+(data.collage?'View all photos &amp; details':'View cattle listing')+'</a><a class="btn secondary" href="tel:+14178183223">Call</a></div></div></div>'+summary+'</main></body></html>';
 }
 
 const fallbackPage = id => page({title:SITE+' | Available cattle',description:'Browse current cattle and contact JMitchell Cattle Co.',url:ORIGIN+sharePath(id),image:DEFAULT_IMAGE,collage:false,open:openPath(id)});
@@ -93,9 +100,10 @@ export default async function handler(req,res) {
   if(!['GET','HEAD'].includes(req.method)){res.setHeader('Allow','GET, HEAD');return res.status(405).end();}
   const u=new URL(req.url,'https://www.jmitchellcattleco.com');
   const q=req.query||{};
-  const raw=q.id||q.cattle||u.searchParams.get('id')||u.searchParams.get('cattle')||u.pathname.match(/\/cattle-share(?:-image)?\/([0-9a-f-]{36})(?:\.jpg)?$/i)?.[1];
+  const raw=q.id||q.cattle||u.searchParams.get('id')||u.searchParams.get('cattle')||u.pathname.match(/\/(?:cattle|cattle-share|cattle-share-image|cattle-preview)\/([0-9a-f-]{36})(?:-[0-9a-f]{14})?(?:\.jpg)?$/i)?.[1];
   const id=typeof raw==='string'?raw.toLowerCase():'';
   const isImage=q.image==='1'||u.searchParams.get('image')==='1'||u.pathname.endsWith('.jpg');
+  const requestedHash=q.v||u.searchParams.get('v')||u.pathname.match(/-([0-9a-f]{14})\.jpg$/i)?.[1];
   if(!UUID.test(id)){res.setHeader('Cache-Control','no-store');return res.status(400).send('Invalid listing link');}
   try{
     const listing=await findListing(id);
@@ -110,7 +118,7 @@ export default async function handler(req,res) {
       const jpg=await renderCollage(data.photos);
       if(!jpg){res.setHeader('Cache-Control','no-store');return res.redirect(302,DEFAULT_IMAGE);}
       res.setHeader('Content-Type','image/jpeg');
-      res.setHeader('Cache-Control','public, max-age=60, s-maxage=120');
+      res.setHeader('Cache-Control',requestedHash===data.hash?'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400':'public, max-age=60, s-maxage=120');
       res.setHeader('Content-Length',jpg.byteLength);
       return res.status(200).end(req.method==='HEAD'?undefined:jpg);
     }
