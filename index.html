@@ -489,7 +489,7 @@ body{background:var(--paper);color:var(--ink)}
 .admin-app-mode .admin-app-link,.admin-installed .app-install-tip{display:none!important}
 html:not(.admin-app-mode) .app-install-tip{display:none}
 .app-install-tip{font-size:.84rem;color:#746c61;margin:16px 0 0}
-.admin-route #adminViewPage{background:#ede9e1;min-height:100dvh}
+.admin-route #adminViewPage{background:#ede9e1;min-height:100dvh;padding-top:0!important}
 #adminViewPage .admin-nav{background:#45413c;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);color:#fff}
 #adminViewPage .admin-nav .nav{height:66px;min-height:66px;gap:12px;justify-content:space-between}
 #adminViewPage .admin-nav .brand{min-width:0;max-width:60%;flex-shrink:1}
@@ -522,9 +522,8 @@ html:not(.admin-app-mode) .app-install-tip{display:none}
 .selected-media{display:grid;gap:6px;margin:5px 0}
 .selected-media>div{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e6e0d5;background:#faf8f3;padding:6px 8px;border-radius:8px}
 .selected-media span{font-size:.82rem;overflow-wrap:anywhere;min-width:0}
-#tagSettings summary{font-weight:750;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}
-#tagSettings summary:before{content:'+';font-size:1.4rem;color:#826b49}
-#tagSettings[open] summary:before{content:'−'}
+#tagSettings summary{font-weight:750;cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+
 #tagSettings:not([open]) .tag-add{display:none}
 #adminViewPage #tagSettings .tag-chip button{min-width:36px;min-height:36px}
 #listingPageStatus:empty{display:none}
@@ -539,7 +538,7 @@ html:not(.admin-app-mode) .app-install-tip{display:none}
  #adminViewPage .admin-nav .brand{font-size:.79rem}
  #adminViewPage .admin-shell-one{width:calc(100% - 24px)!important}
  #adminShell{padding:16px 0 calc(92px + env(safe-area-inset-bottom,0px))!important}
- .admin-dashboard-heading{margin-bottom:12px}
+ .admin-dashboard-heading{display:none}
  .admin-dashboard-heading h1{font-size:1.65rem}
  .admin-dashboard-heading .eyebrow{font-size:.61rem}
  .admin-desktop-actions{display:none}
@@ -560,6 +559,7 @@ html:not(.admin-app-mode) .app-install-tip{display:none}
  #adminViewPage .listing-row .row-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:6px}
  #adminViewPage .listing-row .small-btn{padding:8px 14px;min-height:44px}
  #adminViewPage .listing-row strong{overflow-wrap:anywhere}
+ #adminViewPage .listing-row .listing-thumb{width:58px;height:58px;object-fit:cover}
  #adminViewPage .listing-list-heading h2{font-size:1.55rem!important}
  #adminViewPage .listing-mobile-heading h2{font-size:1.6rem}
  #adminViewPage .admin-form-grid{grid-template-columns:minmax(0,1fr);gap:13px}
@@ -574,9 +574,14 @@ html:not(.admin-app-mode) .app-install-tip{display:none}
  #adminViewPage .crm-kpis{gap:7px;margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
  #adminViewPage .crm-kpi{padding:10px 12px}
  #adminViewPage .crm-kpi strong{font-size:1.45rem}
- #adminViewPage .crm-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;overflow:visible}
- #adminViewPage .crm-nav button{white-space:normal;min-height:44px;font-size:.79rem;padding:7px 6px}
- #adminViewPage .crm-nav button:last-child{grid-column:1/-1}
+ #adminViewPage .crm-nav{display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scroll-snap-type:x proximity}
+ #adminViewPage .crm-nav button{white-space:nowrap;min-height:44px;flex:none;font-size:.79rem;padding:7px 10px;scroll-snap-align:start}
+ #adminViewPage .crm-quickfilters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:5px}
+ #adminViewPage .crm-quickfilters button{flex:none;white-space:nowrap;font-size:.78rem;padding:8px 10px}
+ #adminViewPage .crm-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #adminViewPage .crm-kpi{padding:8px 6px;min-width:0}
+ #adminViewPage .crm-kpi span{font-size:.67rem;line-height:1.2;min-height:2.4em}
+ #adminViewPage .crm-kpi strong{font-size:1.35rem}
  #adminViewPage .crm-tools>*{flex:1 1 130px;min-width:0}
  #adminViewPage .crm-tools input[type=search]{flex-basis:100%}
  #adminViewPage .crm-person{grid-template-columns:minmax(0,1fr) auto}
@@ -647,7 +652,7 @@ window.MCC_CONFIG={
 </div>
 <div id="adminViewPage" class="app-view">
 <header class="admin-nav"><div class="container nav"><a class="brand" href="/#home"><span class="brand-mark">JM</span><span>JMITCHELL CATTLE CO.</span></a><div class="admin-header-actions"><a href="/#home" target="_blank" rel="noopener">Website ↗</a><button type="button" id="adminHeaderLogout" class="hidden">Sign out</button></div></div></header>
-<div class="login-box" id="loginView"><div class="brand" style="color:#121812;margin-bottom:20px"><span class="brand-mark">JM</span><span>JMITCHELL CATTLE CO.</span></div><h1 class="serif" style="font-size:2.6rem;line-height:1;margin:0 0 10px">Admin login</h1><p style="color:#6a6d65">Manage your cattle, buyers, follow-ups, and website.</p><div class="notice" id="configNotice">Sign in with your existing admin account.</div><label>Email</label><input id="loginEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"><button class="btn btn-dark" style="width:100%" id="loginBtn">Sign in</button><div class="form-status" id="loginStatus"></div><a href="/admin-app.html" class="small-btn admin-app-link" style="display:block;text-align:center;margin-top:14px">Open full admin app</a><p class="app-install-tip">On iPhone, open in Safari, tap Share, then Add to Home Screen.</p><button class="small-btn" id="showSetupBtn" style="margin-top:14px;width:100%">Supabase setup</button></div>
+<div class="login-box" id="loginView"><div class="brand" style="color:#121812;margin-bottom:20px"><span class="brand-mark">JM</span><span>JMITCHELL CATTLE CO.</span></div><h1 class="serif" style="font-size:2.6rem;line-height:1;margin:0 0 10px">Admin login</h1><p style="color:#6a6d65">Manage your cattle, buyers, follow-ups, and website.</p><div class="notice" id="configNotice">Sign in with your existing admin account.</div><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password"><button class="btn btn-dark" style="width:100%" id="loginBtn">Sign in</button><div class="form-status" id="loginStatus"></div><a href="/admin-app.html" class="small-btn admin-app-link" style="display:block;text-align:center;margin-top:14px">Open full admin app</a><p class="app-install-tip">On iPhone, open in Safari, tap Share, then Add to Home Screen.</p><button class="small-btn" id="showSetupBtn" style="margin-top:14px;width:100%">Supabase setup</button></div>
 <div id="setupView" class="admin-shell-one hidden" style="padding:50px 0"><div class="config-panel"><div style="display:flex;justify-content:space-between;gap:20px;align-items:start"><div><div class="eyebrow">One-time setup</div><h2 class="serif" style="font-size:2.6rem;margin:6px 0 10px">Supabase Connected</h2><p style="color:#6a6d65;max-width:760px">This site is already connected to the Supabase project <b>COWS</b>. The database tables, Row Level Security policies, and cattle-media storage bucket have been provisioned. Create your admin user in Supabase Authentication, keep public signup disabled, then sign in here with that email and password.</p></div><button class="small-btn" id="hideSetupBtn">Back</button></div><div class="form-status ok" style="margin-top:14px">Project connected: COWS · Auth-backed admin enabled</div><button class="small-btn hidden" id="copySqlBtn">Copy SQL</button><pre class="sql-box" id="sqlBox">-- JMitchell Cattle Co. Supabase backend
 -- Run this entire file once in Supabase SQL Editor.
 
@@ -961,7 +966,7 @@ $('showSetupBtn').onclick=()=>{$('loginView').classList.add('hidden');$('setupVi
 $('loginBtn').onclick=async()=>{const b=$('loginBtn'),st=$('loginStatus');b.disabled=true;st.textContent='Signing in…';try{const {error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});st.textContent=error?error.message:'Verifying admin access…';st.className='form-status '+(error?'err':'');}catch(e){st.textContent=e.message;st.className='form-status err';}finally{b.disabled=false;}};$('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});$('logoutBtn').onclick=$('adminHeaderLogout').onclick=()=>sb.auth.signOut();
 let adminAuthAttempt=0,adminAuthorized=false;
 async function openAuthorizedAdmin(session){if(adminAuthorized)return;const attempt=++adminAuthAttempt;try{const {data,error}=await sb.rpc('crm_is_admin');if(attempt!==adminAuthAttempt)return;if(error||data!==true){showLogin();$('loginStatus').textContent='This account is not authorized for admin access.';$('loginStatus').className='form-status err';return;}adminAuthorized=true;showAdmin();}catch(e){if(attempt===adminAuthAttempt){showLogin();$('loginStatus').textContent='Could not verify admin access. Try again.';$('loginStatus').className='form-status err';}}}
-function showAdmin(){$('adminHeaderLogout').classList.remove('hidden');try{localStorage.setItem('mcc_owner_device','1')}catch(e){}$('loginView').classList.add('hidden');$('setupView').classList.add('hidden');$('adminShell').classList.remove('hidden');loadAdminDashboard().then(()=>{renderTagManager(); if(document.querySelector('[data-admin-tab="crm"].active'))window.loadBuyerCRM?.()});loadCompanyForm();checkTagSetup();renderWebsitePhotoEditor();renderTagChecks(formTags())}function showLogin(){$('adminHeaderLogout').classList.add('hidden');buyerSubscribers=[];adminLeads=[];adminListings=[];['buyerRows','leadRows','listingRows'].forEach(id=>{const el=$(id);if(el)el.textContent=''});$('adminShell').classList.add('hidden');$('setupView').classList.add('hidden');$('loginView').classList.remove('hidden')}
+function showAdmin(){$('adminHeaderLogout').classList.remove('hidden');try{localStorage.setItem('mcc_owner_device','1')}catch(e){}$('loginView').classList.add('hidden');$('setupView').classList.add('hidden');$('adminShell').classList.remove('hidden');loadAdminDashboard().then(()=>{renderTagManager(); if(document.querySelector('[data-admin-tab="crm"].active'))window.loadBuyerCRM?.()});loadCompanyForm().then(()=>{renderWebsitePhotoEditor();renderTagManager();renderTagChecks(formTags())});checkTagSetup();renderTagChecks(formTags())}function showLogin(){$('adminHeaderLogout').classList.add('hidden');buyerSubscribers=[];adminLeads=[];adminListings=[];['buyerRows','leadRows','listingRows'].forEach(id=>{const el=$(id);if(el)el.textContent=''});$('adminShell').classList.add('hidden');$('setupView').classList.add('hidden');$('loginView').classList.remove('hidden')}
 let buyerSubscribers=[],adminLeads=[];
 async function loadAdminDashboard(){await Promise.all([loadAdminListings(),loadBuyerSubscribers(),loadLeads()]);updateAdminStats()}
 function updateAdminStats(){$('statListings').textContent=adminListings.filter(x=>x.status==='available').length;if(!window.loadBuyerCRM)$('statBuyers').textContent=buyerSubscribers.length;$('statLeads').textContent=adminLeads.filter(x=>x.status==='new').length;$('statAllLeads').textContent=adminLeads.length}
