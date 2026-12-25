@@ -1,6 +1,6 @@
 // Offline shell only. Authentication, API requests, photos, and CRM data are never cached.
-const VERSION="jm-cattle-admin-shell-v2";
-const SHELL=["/admin-app.html","/admin-app.webmanifest","/admin-icon-192.png","/admin-icon-512.png"];
+const VERSION="jm-cattle-admin-shell-v3";
+const SHELL=["/admin-app.html","/admin-app.webmanifest","/jm-admin-icon-180.png","/jm-admin-icon-192.png","/jm-admin-icon-512.png","/jm-brand-mark.webp","/jm-brand-wordmark.webp"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("jm-cattle-admin-shell-")&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
