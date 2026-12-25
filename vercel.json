@@ -1,0 +1,6 @@
+{
+  "routes": [
+    { "src": "/admin-app\\.html", "dest": "/index.html", "headers": { "X-Robots-Tag": "noindex, nofollow" } },
+    { "handle": "filesystem" }
+  ]
+}

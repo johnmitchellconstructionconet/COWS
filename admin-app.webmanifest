@@ -1,16 +1,26 @@
 {
- "id": "/admin-app.html",
- "name": "JMitchell Cattle Admin",
- "short_name": "JM Cattle",
- "description": "Upload and manage JMitchell Cattle Co. website listings.",
- "start_url": "/admin-app.html",
- "scope": "/admin-app.html",
- "display": "standalone",
- "orientation": "any",
- "background_color": "#f2efe9",
- "theme_color": "#45413c",
- "icons": [
-  {"src":"/admin-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-  {"src":"/admin-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
- ]
+  "id": "/admin-app.html",
+  "name": "JMitchell Cattle Admin",
+  "short_name": "JM Cattle",
+  "description": "Full JMitchell Cattle Co. admin dashboard for listings, CRM, buyer follow-ups, and website management.",
+  "start_url": "/admin-app.html",
+  "scope": "/admin-app.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2efe9",
+  "theme_color": "#45413c",
+  "icons": [
+    {
+      "src": "/admin-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/admin-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
