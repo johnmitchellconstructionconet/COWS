@@ -660,22 +660,23 @@ html.brand-pending #adminViewPage .brand[data-admin-brand]{visibility:visible!im
 .social-note{display:block;font-size:.79rem;margin-top:9px}
 /* Only display public social links once the owner saves a valid profile. */
 [data-public-social]{min-width:0}
-.social-public-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#d4c3a7;display:block;margin:0 0 8px}
-.social-public-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.social-public-links a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#f5efe3;text-decoration:none;min-height:44px;border:1px solid #918777;background:transparent;border-radius:6px;transition:background-color .18s,color .18s}
-.social-public-links a:hover{background:#eee5d7;color:#45413c}
-.social-public-links svg{width:18px;height:18px;flex:none}
-.nav-social-header .social-public-links{gap:6px;flex-wrap:nowrap}
-.nav-social-header .social-public-links a{min-width:34px;min-height:38px;border:0;border-radius:5px}
+ .social-public-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#d4c3a7;display:block;margin:0 0 10px}
+.social-public-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+[data-public-social] .social-public-links a{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:48px;height:48px;padding:0;color:#f5efe3;text-decoration:none;border:1px solid #918777;background:transparent;border-radius:50%;transition:background-color .18s,color .18s,border-color .18s,transform .18s;line-height:1}
+[data-public-social] .social-public-links a:hover{background:#f5efe3;color:#45413c;border-color:#f5efe3;transform:translateY(-2px)}
+[data-public-social] .social-public-links a:focus-visible{outline:2px solid #d4c3a7;outline-offset:3px}
+[data-public-social] .social-public-links svg{width:24px;height:24px;display:block;flex:none}
+.nav-social-header .social-public-links{gap:4px;flex-wrap:nowrap}
+.nav-social-header .social-public-links a{width:36px;height:44px;border:0;border-radius:4px}
+.nav-social-header .social-public-links svg{width:20px;height:20px}
 .nav-social-header{display:none}
 .nav-social-menu{display:none}
 .contact-social{display:block;margin-top:24px}
-.contact-social .social-public-links a{padding:10px 14px;font-size:.85rem;font-weight:700;border-radius:5px}
 .footer-social{margin-top:22px}
-.footer-social .social-public-links a{width:44px;height:44px;color:#f5efe3}
-.footer-social .social-public-links a:hover{color:#45413c}
-@media(min-width:1360px){.nav-social-header{display:block}.premium-nav .nav-links{gap:20px}.premium-nav .nav-actions{gap:10px}}
-@media(max-width:1050px){.premium-nav .nav-links.open .nav-social-menu:not([hidden]){display:block;padding:15px 12px 5px}.premium-nav .nav-links .nav-social-menu .social-public-links a{border:1px solid #918777;padding:8px 11px;font-size:.78rem;border-radius:5px}}
+.footer-social .social-public-links a{width:44px;height:44px}
+@media(min-width:1500px){.nav-social-header{display:block}.premium-nav .nav-links{gap:20px}.premium-nav .nav-actions{gap:10px}}
+@media(max-width:1050px){.premium-nav .nav-links.open .nav-social-menu:not([hidden]){display:block;padding:14px 12px 5px}.premium-nav .nav-links .nav-social-menu .social-public-links a{width:48px;height:48px;padding:0;border-radius:50%}}
+@media(prefers-reduced-motion:reduce){[data-public-social] .social-public-links a{transition:none}[data-public-social] .social-public-links a:hover{transform:none}}
 @media(max-width:760px){
  #adminViewPage .admin-nav .brand[data-admin-brand]{gap:9px}
  #adminViewPage .admin-nav .brand[data-admin-brand] img{height:38px;max-height:38px;max-width:94px}
@@ -1185,7 +1186,7 @@ $('copyTagSqlBtn').onclick=async()=>{await navigator.clipboard.writeText($('tagS
 async function checkTagSetup(){if(!sb)return;const {error}=await sb.from('cattle_listings').select('tags').limit(1);tagsReady=!error;$('tagSetupNotice').classList.toggle('hidden',tagsReady);}
 // ===== Social media =====
 const SOCIALS=[
- {key:'facebook',name:'Facebook',icon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8v3.2h2.6V22H14V11.7h2.7l.4-3.2H14z"/></svg>'},
+ {key:'facebook',name:'Facebook',icon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.356c0-3.008 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12 12 0 0 0 24 12Z"/></svg>'},
  {key:'instagram',name:'Instagram',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'},
  {key:'youtube',name:'YouTube',icon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2c-.2-1.6-1-2.7-2.6-2.9C17.2 5 12 5 12 5s-5.2 0-7.4.3C3 5.5 2.2 6.6 2 8.2 1.8 9.4 1.8 12 1.8 12s0 2.6.2 3.8c.2 1.6 1 2.7 2.6 2.9 2.2.3 7.4.3 7.4.3s5.2 0 7.4-.3c1.6-.2 2.4-1.3 2.6-2.9.2-1.2.2-3.8.2-3.8s0-2.6-.2-3.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg>'},
  {key:'tiktok',name:'TikTok',icon:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.5a7.7 7.7 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z"/></svg>'}];
@@ -1204,7 +1205,7 @@ function applyContactSocial(d){
  document.querySelectorAll('[data-public-social]').forEach(box=>{
   const mode=box.dataset.publicSocial,iconsOnly=mode==='icons',label=mode==='contact'?'Follow along':'Follow us';
   box.hidden=!items.length;box.classList.toggle('hidden',!items.length);
-  box.innerHTML=items.length?((iconsOnly?'':`<span class="social-public-label">${label}</span>`)+`<div class="social-public-links">${items.map(x=>`<a href="${escapeHtml(x.url)}" title="Follow JMitchell Cattle Co. on ${x.name}" aria-label="Follow JMitchell Cattle Co. on ${x.name}" target="_blank" rel="noopener noreferrer">${x.icon}${iconsOnly||mode==='footer'?'':`<span>${x.name}</span>`}</a>`).join('')}</div>`):'';
+  box.innerHTML=items.length?((iconsOnly?'':`<span class="social-public-label">${label}</span>`)+`<div class="social-public-links">${items.map(x=>`<a href="${escapeHtml(x.url)}" title="Follow JMitchell Cattle Co. on ${x.name}" aria-label="Follow JMitchell Cattle Co. on ${x.name}" target="_blank" rel="noopener noreferrer">${x.icon}</a>`).join('')}</div>`):'';
  });
 }
 let socialDirty=false,socialSaving=false;
