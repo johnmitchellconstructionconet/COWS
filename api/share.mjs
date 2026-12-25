@@ -78,6 +78,36 @@ export async function renderCollage(photos,fetcher=fetch) {
   return sharp({create:{width:WIDTH,height:HEIGHT,channels:3,background:BACKGROUND}}).composite(composite).jpeg({quality:87,mozjpeg:true}).toBuffer();
 }
 
+const listingPriceUnits={head:'per head',pound:'per pound',pair:'per pair',cwt:'per cwt',group:'total for group'};
+function priceBody(value){return String(value??'').trimStart().replace(/^USD\s*(?=\$|\d|\.\d)/i,'').replace(/^(?:\$\s*)+/,'');}
+function startsWithAmount(value){return /^(?:\d|\.\d)/.test(String(value??'').trimStart());}
+function plainPriceAmount(value){return /^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(String(value??'').trim());}
+const priceUnitPatterns=[
+ ['head',/(?:per\s+head|\/\s*head|each|\/\s*ea|per\s+animal)\s*$/i],
+ ['pound',/(?:per\s+(?:pound|lb)s?\.?|\/\s*(?:pound|lb)s?\.?)\s*$/i],
+ ['pair',/(?:per\s+pair|\/\s*pair)\s*$/i],
+ ['cwt',/(?:per\s+(?:cwt|hundredweight|100\s*lbs?)|\/\s*(?:cwt|hundredweight|100\s*lbs?))\s*$/i],
+ ['group',/(?:total\s+for\s+(?:the\s+)?group|group\s+total|total\s+for\s+(?:the\s+)?lot|lot\s+total|total|per\s+(?:group|lot)|\/\s*(?:group|lot))\s*$/i]
+];
+function parseListingPrice(value){
+ const v=priceBody(value).trim();
+ if(!v)return {unit:'head',amount:'',explicit:false};
+ if(/^call(?:\s+for\s+price)?$/i.test(v))return {unit:'call',amount:'',explicit:true};
+ for(const [unit,pattern] of priceUnitPatterns){const m=v.match(pattern);if(m){const amount=v.slice(0,m.index).trim();if(plainPriceAmount(amount))return {unit,amount,explicit:true};}}
+ if(plainPriceAmount(v))return {unit:'head',amount:v,explicit:false};
+ return {unit:'custom',amount:v,explicit:false};
+}
+function listingPriceValue(value,unit){
+ if(unit===undefined){const parsed=parseListingPrice(value);return listingPriceValue(parsed.amount,parsed.unit);}
+ if(unit==='call')return 'Call for price';
+ const v=priceBody(value).trim();
+ if(!v)return '';
+ if(unit==='custom')return startsWithAmount(v)?'$'+v:v;
+ if(!plainPriceAmount(v)||!Object.hasOwn(listingPriceUnits,unit))return '';
+ return '$'+v+' '+listingPriceUnits[unit];
+}
+function displayListingPrice(value){return listingPriceValue(value)||'Call for price';}
+
 export function page(data) {
   // Render a genuine, useful listing for every visitor, including crawlers.
   // No redirects, JavaScript, login or dependence on the client app for metadata.
@@ -86,10 +116,10 @@ export function page(data) {
   const name=escape(data.name || data.title);
   const imageDimensions=data.collage?'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">':'<meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:type" content="image/png">';
   const facts=l?[['Availability',l.status==='sold'?'Sold':(Number.isInteger(l.head_count)?l.head_count+' head available':'Contact us')],['Breed',l.breed],['Age',l.age_text],['Pregnancy',l.pregnancy_stage],['Location',l.location]]:[];
-  const price=l&&l.status!=='sold'?clean(l.price_text,100):'';
+  const price=l&&l.status!=='sold'?displayListingPrice(l.price_text):'';
   const details=facts.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+escape(k)+'</dt><dd>'+escape(v)+'</dd></div>').join('');
   const summary=l&&l.description?'<section class="description"><h2>About this group</h2><p>'+escape(String(l.description).slice(0,6000))+'</p></section>':'';
-  const photo = data.collage?'<a class="photo" href="'+open+'" aria-label="View all photos"><img src="'+img+'" alt="'+name+' cattle photos" width="1200" height="630"></a>':'';
+  const photo = data.collage?'<a class="photo" href="'+open+'" aria-label="View all photos"><img src="'+escape(new URL(data.image).pathname)+'" alt="'+name+' cattle photos" width="1200" height="630"></a>':'';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#45413c"><title>'+title+'</title><meta name="description" content="'+desc+'"><link rel="canonical" href="'+canonical+'"><meta property="og:type" content="website"><meta property="og:site_name" content="'+SITE+'"><meta property="og:locale" content="en_US"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+desc+'"><meta property="og:url" content="'+canonical+'"><meta property="og:image" content="'+img+'"><meta property="og:image:secure_url" content="'+img+'">'+imageDimensions+'<meta property="og:image:alt" content="'+name+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+title+'"><meta name="twitter:description" content="'+desc+'"><meta name="twitter:image" content="'+img+'"><style>*{box-sizing:border-box}html{background:#f1eee6;color:#34312d;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}body{margin:0}header{background:#45413c;padding:14px max(20px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}header img{width:130px;height:54px;object-fit:contain}header a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:650;white-space:nowrap}main{max-width:1120px;margin:auto;padding:28px 22px 50px}a{color:inherit}.back{font-weight:650;font-size:.85rem;text-decoration:none}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:32px;margin-top:20px}.photo{display:block;overflow:hidden;background:#ded9cd;border-radius:8px}.photo img{width:100%;height:auto;display:block}.copy{padding:3px 0}.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;color:#7b6d56;font-weight:750}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2rem,5vw,3.4rem);margin:.35em 0}.price{font-size:1.35rem;font-weight:700;margin:0 0 14px}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #d8d0c3;margin:18px 0}dl div{padding:10px 0;border-bottom:1px solid #d8d0c3}dt{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:#7b6d56;font-weight:700}dd{margin:2px 0;font-weight:600}.buttons{display:flex;flex-wrap:wrap;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;background:#45413c;color:white;border:1px solid #45413c;padding:12px 19px;text-decoration:none;border-radius:4px;font-weight:700;min-height:48px}.btn.secondary{background:transparent;color:#45413c}.description{max-width:760px;border-top:1px solid #d8d0c3;margin-top:32px;padding-top:20px}.description p{white-space:pre-wrap;overflow-wrap:anywhere}.description h2{font-size:1.7rem}@media(max-width:720px){main{padding:20px 16px 32px}.hero{display:flex;flex-direction:column;gap:18px}.hero>*{width:100%}.copy{padding-top:0}.buttons .btn:first-child{flex:1}.description{margin-top:24px}header img{width:105px;height:44px}}</style></head><body><header><a href="/" aria-label="JMitchell Cattle Co. home"><img src="/jm-brand-wordmark.webp" alt="JMitchell Cattle Co."></a><a href="/#cattle">Available cattle</a></header><main><a class="back" href="/#cattle">← All cattle</a><div class="hero">'+photo+'<div class="copy"><div class="kicker">'+escape(l?.category_label||SITE)+'</div><h1>'+name+'</h1>'+(price?'<p class="price">'+escape(price)+'</p>':'')+(details?'<dl>'+details+'</dl>':'<p>'+desc+'</p>')+'<div class="buttons"><a class="btn" href="'+open+'">'+(data.collage?'View all photos &amp; details':'View cattle listing')+'</a><a class="btn secondary" href="tel:+14178183223">Call</a></div></div></div>'+summary+'</main></body></html>';
 }
 
