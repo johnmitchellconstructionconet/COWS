@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="JM Cattle Co.">
 <script>
 window.MCC_ADMIN_APP=location.pathname==='/admin-app.html';
+if(!window.MCC_ADMIN_APP && /^#admin(?:\/|$)/.test(location.hash) && matchMedia('(max-width: 900px)').matches){location.replace('/admin-app.html'+location.hash);}
 if(window.MCC_ADMIN_APP){
  document.documentElement.classList.add('admin-app-mode');document.querySelector('meta[name=theme-color]').content='#45413c';document.addEventListener('DOMContentLoaded',()=>{document.querySelector('meta[name=robots]').content='noindex,nofollow';});
  for(const [name,content] of [['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','default']]){

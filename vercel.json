@@ -1,12 +1,14 @@
 {
+  "buildCommand": "node build-admin.cjs",
+  "outputDirectory": ".",
   "routes": [
     {
       "src": "/admin-app\\.html",
-      "dest": "/index.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
         "Cache-Control": "no-cache, max-age=0, must-revalidate"
-      }
+      },
+      "continue": true
     },
     {
       "handle": "filesystem"
