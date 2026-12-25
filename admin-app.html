@@ -1104,7 +1104,7 @@ document.addEventListener('paste',e=>{const input=e.target;if(!input?.matches?.(
 let cattle=[], activeFilter='all', adminListings=[];
 const publicSiteOrigin='https://www.jmitchellcattleco.com';
 const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function listingShareUrl(id){return publicSiteOrigin+'/?cattle='+encodeURIComponent(id)}
+function listingShareUrl(id){return publicSiteOrigin+'/cattle-share/'+encodeURIComponent(id)}
 function vaccinationText(c){return c.vaccination_notes==null?(c.vaccinated?'Yes':''):String(c.vaccination_notes).trim()}
 function nutritionText(c){return String(c.nutrition_program??'').trim()}
 function shareableListing(c){return !!c&&['available','sold'].includes(c.status)}

@@ -3,6 +3,25 @@
   "outputDirectory": ".",
   "routes": [
     {
+      "src": "/cattle-share/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})",
+      "dest": "/api/share?id=$1"
+    },
+    {
+      "src": "/cattle-share-image/([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\\.jpg",
+      "dest": "/api/share?id=$1&image=1"
+    },
+    {
+      "src": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "cattle",
+          "value": "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"
+        }
+      ],
+      "dest": "/api/share"
+    },
+    {
       "src": "/admin-app\\.html",
       "headers": {
         "X-Robots-Tag": "noindex, nofollow",
