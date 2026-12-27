@@ -485,6 +485,47 @@ body{background:var(--paper);color:var(--ink)}
 .premium-faq-grid{align-items:stretch}
 .premium-faq-image{align-self:stretch;height:auto;min-height:420px}
 @media(max-width:760px){.premium-faq-image{min-height:clamp(250px,62vw,370px)}}
+
+/* Keep listing details independent of the intrinsic width of action buttons. */
+#adminViewPage .listing-row {
+  grid-template-columns: 70px minmax(0,1fr);
+  align-items: start;
+  column-gap: 14px;
+  row-gap: 10px;
+}
+#adminViewPage .listing-row > div:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+#adminViewPage .listing-row .row-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#adminViewPage .listing-row .row-actions > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+#adminViewPage .listing-row .listing-quantity { display: flex; }
+@media(max-width:760px) {
+  #adminViewPage .listing-row {
+    grid-template-columns: 58px minmax(0,1fr);
+    column-gap: 10px;
+  }
+  #adminViewPage .listing-row .row-actions { gap: 6px; }
+  #adminViewPage .listing-row .row-actions .remaining-action {
+    flex-basis: auto;
+  }
+}
 </style>
 <style>
 #admin-crm{--crm-ink:#2c2924;--crm-bronze:#54504a;--crm-gold:#af8b55;--crm-muted:#746c61;--crm-line:#d9d0c1;--crm-paper:#fbf8f2;color:var(--crm-ink)}
